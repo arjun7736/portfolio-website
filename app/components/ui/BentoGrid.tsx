@@ -3,6 +3,26 @@
 import { cn } from "@/utils/cn";
 import { motion } from "framer-motion";
 
+const technologies = [
+  "Node.js",
+  "TypeScript",
+  "JavaScript",
+  "React.js",
+  "Next.js",
+  "MongoDB",
+  "GraphQL",
+];
+
+const seccondRowTech = [
+  "REST",
+  "WebSockets",
+  "Docker",
+  "AWS",
+  "Linux",
+  "Ollama (Local LLM)",
+  "Redis",
+];
+
 export const BentoGrid = ({
   className,
   children,
@@ -14,7 +34,7 @@ export const BentoGrid = ({
     <div
       className={cn(
         "grid grid-cols-1 md:grid-cols-6 lg:grid-cols-5 md:grid-row-7 gap-4 lg:gap-8 mx-auto",
-        className
+        className,
       )}
     >
       {children}
@@ -45,11 +65,12 @@ export const BentoGridItem = ({
     <div
       className={cn(
         "row-span-1 relative overflow-hidden rounded-3xl border border-white/10 group/bento hover:shadow-xl transition duration-200 shadow-none justify-between flex flex-col space-y-4",
-        className
+        className,
       )}
       style={{
         background: "rgb(4,7,29)",
-        backgroundColor: "linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
+        backgroundColor:
+          "linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
       }}
     >
       <div className={`${id === 6 && "flex justify-center"} h-full`}>
@@ -58,13 +79,18 @@ export const BentoGridItem = ({
             <img
               src={img}
               alt={img}
-              className={cn(imgClassName, "object-cover object-center ", id === 1 && "opacity-50")}
+              className={cn(
+                imgClassName,
+                "object-cover object-center ",
+                id === 1 && "opacity-50",
+              )}
             />
           )}
         </div>
         <div
-          className={`absolute right-0 -bottom-5 ${id === 5 && "w-full opacity-80"
-            } `}
+          className={`absolute right-0 -bottom-5 ${
+            id === 5 && "w-full opacity-80"
+          } `}
         >
           {spareImg && (
             <img
@@ -81,7 +107,7 @@ export const BentoGridItem = ({
         <div
           className={cn(
             titleClassName,
-            "group-hover/bento:translate-x-2 transition duration-200 relative md:h-full min-h-40 flex flex-col px-5 p-5 lg:p-10"
+            "group-hover/bento:translate-x-2 transition duration-200 relative md:h-full min-h-40 flex flex-col px-5 p-5 lg:p-10",
           )}
         >
           <div className="font-sans font-extralight md:max-w-32 md:text-xs lg:text-base text-[#C1C2D3] z-10">
@@ -97,11 +123,17 @@ export const BentoGridItem = ({
             <div className="mt-5 relative h-full w-full">
               <div className="absolute inset-0 bg-[url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/World_map_-_low_resolution.svg/1200px-World_map_-_low_resolution.svg.png')] bg-cover opacity-20" />
               <div className="flex gap-2 absolute top-10 left-10">
-                <span className="px-3 py-1 bg-[#10132E] rounded-full text-xs border border-white/10">USA</span>
-                <span className="px-3 py-1 bg-[#10132E] rounded-full text-xs border border-white/10">Russia</span>
+                <span className="px-3 py-1 bg-[#10132E] rounded-full text-xs border border-white/10">
+                  USA
+                </span>
+                <span className="px-3 py-1 bg-[#10132E] rounded-full text-xs border border-white/10">
+                  Russia
+                </span>
               </div>
               <div className="flex gap-2 absolute bottom-10 right-10">
-                <span className="px-3 py-1 bg-[#10132E] rounded-full text-xs border border-white/10">Germany</span>
+                <span className="px-3 py-1 bg-[#10132E] rounded-full text-xs border border-white/10">
+                  Germany
+                </span>
               </div>
             </div>
           )}
@@ -120,7 +152,7 @@ export const BentoGridItem = ({
                   }}
                   className="flex flex-col gap-3 md:gap-3 lg:gap-8"
                 >
-                  {["React.js", "Next.js", "TypeScript"].map((item, i) => (
+                  {technologies.map((item, i) => (
                     <span
                       key={i}
                       className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base opacity-50 
@@ -130,7 +162,7 @@ export const BentoGridItem = ({
                     </span>
                   ))}
                   {/* Duplicate for infinite loop */}
-                  {["React.js", "Next.js", "TypeScript"].map((item, i) => (
+                  {technologies.map((item, i) => (
                     <span
                       key={`dup-${i}`}
                       className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base opacity-50 
@@ -155,7 +187,7 @@ export const BentoGridItem = ({
                   }}
                   className="flex flex-col gap-3 md:gap-3 lg:gap-8"
                 >
-                  {["VueJS", "AWS", "MongoDB"].map((item, i) => (
+                  {seccondRowTech.map((item, i) => (
                     <span
                       key={i}
                       className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base opacity-50 
@@ -165,7 +197,7 @@ export const BentoGridItem = ({
                     </span>
                   ))}
                   {/* Duplicate for infinite loop */}
-                  {["VueJS", "AWS", "MongoDB"].map((item, i) => (
+                  {seccondRowTech.map((item, i) => (
                     <span
                       key={`dup-${i}`}
                       className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base opacity-50 
