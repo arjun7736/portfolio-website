@@ -1,0 +1,2 @@
+// This file is a reminder that we need these assets. 
+// I will use some generic placeholder URLs or SVGs where possible.
