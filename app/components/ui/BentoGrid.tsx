@@ -1,4 +1,7 @@
+"use client";
+
 import { cn } from "@/utils/cn";
+import { motion } from "framer-motion";
 
 export const BentoGrid = ({
   className,
@@ -104,30 +107,74 @@ export const BentoGridItem = ({
           )}
 
           {id === 3 && (
-            <div className="flex gap-1 lg:gap-5 w-fit absolute -right-3 lg:-right-2">
+            <div className="flex gap-1 lg:gap-5 w-fit absolute -right-3 lg:-right-2 h-full overflow-hidden">
               <div className="flex flex-col gap-3 md:gap-3 lg:gap-8">
-                {["React.js", "Next.js", "TypeScript"].map((item, i) => (
-                  <span
-                    key={i}
-                    className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base opacity-50 
-                    lg:opacity-100 rounded-lg text-center bg-[#10132E] border border-white/10"
-                  >
-                    {item}
-                  </span>
-                ))}
-                <span className="lg:py-4 lg:px-3 py-2 px-3  rounded-lg text-center bg-[#10132E]"></span>
+                <motion.div
+                  animate={{
+                    y: [0, -400],
+                  }}
+                  transition={{
+                    duration: 20,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                  className="flex flex-col gap-3 md:gap-3 lg:gap-8"
+                >
+                  {["React.js", "Next.js", "TypeScript"].map((item, i) => (
+                    <span
+                      key={i}
+                      className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base opacity-50 
+                      lg:opacity-100 rounded-lg text-center bg-[#10132E] border border-white/10"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                  {/* Duplicate for infinite loop */}
+                  {["React.js", "Next.js", "TypeScript"].map((item, i) => (
+                    <span
+                      key={`dup-${i}`}
+                      className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base opacity-50 
+                      lg:opacity-100 rounded-lg text-center bg-[#10132E] border border-white/10"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </motion.div>
+                <span className="lg:py-4 lg:px-3 py-2 px-3 rounded-lg text-center bg-[#10132E]"></span>
               </div>
               <div className="flex flex-col gap-3 md:gap-3 lg:gap-8">
-                <span className="lg:py-4 lg:px-3 py-2 px-3  rounded-lg text-center bg-[#10132E]"></span>
-                {["VueJS", "AWS", "MongoDB"].map((item, i) => (
-                  <span
-                    key={i}
-                    className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base opacity-50 
-                    lg:opacity-100 rounded-lg text-center bg-[#10132E] border border-white/10"
-                  >
-                    {item}
-                  </span>
-                ))}
+                <span className="lg:py-4 lg:px-3 py-2 px-3 rounded-lg text-center bg-[#10132E]"></span>
+                <motion.div
+                  animate={{
+                    y: [-400, 0],
+                  }}
+                  transition={{
+                    duration: 20,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                  className="flex flex-col gap-3 md:gap-3 lg:gap-8"
+                >
+                  {["VueJS", "AWS", "MongoDB"].map((item, i) => (
+                    <span
+                      key={i}
+                      className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base opacity-50 
+                      lg:opacity-100 rounded-lg text-center bg-[#10132E] border border-white/10"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                  {/* Duplicate for infinite loop */}
+                  {["VueJS", "AWS", "MongoDB"].map((item, i) => (
+                    <span
+                      key={`dup-${i}`}
+                      className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base opacity-50 
+                      lg:opacity-100 rounded-lg text-center bg-[#10132E] border border-white/10"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </motion.div>
               </div>
             </div>
           )}
