@@ -1,7 +1,6 @@
 import Hero from "./components/Hero";
 import Grid from "./components/Grid";
 import RecentProjects from "./components/RecentProjects";
-import Testimonials from "./components/Testimonials";
 import Experience from "./components/Experience";
 import Approach from "./components/Approach";
 import Footer from "./components/Footer";
@@ -15,7 +14,6 @@ export default function Home() {
           navItems={[
             { name: "About", link: "#about" },
             { name: "Projects", link: "#projects" },
-            { name: "Testimonials", link: "#testimonials" },
             { name: "Contact", link: "#contact" },
           ]}
         />
