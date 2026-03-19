@@ -1,69 +1,70 @@
 "use client";
 
 import React from "react";
-import { FaLocationArrow } from "react-icons/fa6";
+import { FaArrowRight } from "react-icons/fa6";
 
 const RecentProjects = () => {
   return (
-    <div className="py-20" id="projects">
-      <h1 className="heading text-center text-4xl lg:text-5xl font-bold">
-        A small selection of{" "}
-        <span className="text-purple">recent projects</span>
+    <div className="py-20 w-full" id="projects">
+      <h1 className="heading text-center text-4xl lg:text-5xl font-bold mb-16 tracking-tight text-white-100">
+        A curated selection of{" "}
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-light to-purple">
+          recent work
+        </span>
       </h1>
-      <div className="flex flex-wrap items-center justify-center p-4 gap-x-24 gap-y-8 mt-10">
+      <div className="flex flex-wrap items-center justify-center gap-10 mt-10">
         {projects.map((item) => (
           <div
-            className="sm:h-[41rem] h-[32rem] lg:min-h-[32.5rem] flex flex-col items-center justify-center sm:w-[570px] w-[80vw]"
+            className="group relative flex flex-col w-full sm:w-[500px] lg:w-[550px] rounded-3xl bg-black-200 border border-white-300/10 p-6 hover:border-purple/30 transition-all duration-500 hover:shadow-[0_0_40px_rgba(147,51,234,0.1)]"
             key={item.id}
           >
-            <div className="relative flex items-center justify-center sm:w-[570px] w-[80vw] overflow-hidden sm:h-[40vh] h-[30vh] mb-10">
+            <div className="relative w-full h-[250px] sm:h-[300px] overflow-hidden rounded-2xl mb-6 bg-black-300/50 flex items-center justify-center">
               <div
-                className="relative w-full h-full overflow-hidden lg:rounded-3xl bg-[#13162D]"
-              >
-                <img src="/bg.png" alt="bg-img" />
-              </div>
+                className="absolute inset-0 w-full h-full bg-cover bg-center opacity-30 group-hover:opacity-50 transition-opacity duration-500"
+                style={{ backgroundImage: "url(/bg.png)" }}
+              />
               <img
                 src={item.img}
-                alt="cover"
-                className="z-10 absolute bottom-0"
+                alt={item.title}
+                className="z-10 w-[85%] h-[85%] object-contain group-hover:scale-105 transition-transform duration-500 drop-shadow-2xl"
               />
             </div>
 
-            <h1 className="font-bold lg:text-2xl md:text-xl text-base line-clamp-1">
+            <h2 className="font-bold text-xl lg:text-2xl text-white-100 tracking-tight mb-3 line-clamp-1 group-hover:text-purple-light transition-colors duration-300">
               {item.title}
-            </h1>
+            </h2>
 
-            <p
-              className="lg:text-xl lg:font-normal font-light text-sm line-clamp-2"
-              style={{
-                color: "#BEC1DD",
-                margin: "1vh 0",
-              }}
-            >
+            <p className="text-white-300 text-sm lg:text-base mb-8 line-clamp-2 leading-relaxed font-light">
               {item.des}
             </p>
 
-            <div className="flex items-center justify-between mt-7 mb-3 w-full">
+            <div className="flex items-center justify-between mt-auto w-full pt-4 border-t border-white-300/10">
               <div className="flex items-center">
                 {item.iconLists.map((icon, index) => (
                   <div
                     key={index}
-                    className="border border-white/[.2] rounded-full bg-black lg:w-10 lg:h-10 w-8 h-8 flex items-center justify-center"
+                    className="border border-white-300/20 rounded-full bg-black-200 w-10 h-10 flex items-center justify-center relative shadow-sm"
                     style={{
-                      transform: `translateX(-${5 * index + 2}px)`,
+                      transform: `translateX(-${10 * index}px)`,
+                      zIndex: 10 - index,
                     }}
                   >
-                    <img src={icon} alt="icon5" className="p-2" />
+                    <img src={icon} alt="tech icon" className="p-2 w-full h-full object-contain" />
                   </div>
                 ))}
               </div>
 
-              <div className="flex justify-center items-center">
-                <p className="flex lg:text-xl md:text-xs text-sm text-purple">
-                  Check Live Site
+              <a
+                href={item.link}
+                target="_blank"
+                rel="noreferrer"
+                className="flex justify-center items-center gap-2 group/btn"
+              >
+                <p className="text-sm md:text-base font-medium text-purple group-hover/btn:text-purple-light transition-colors">
+                  Live Preview
                 </p>
-                <FaLocationArrow className="ms-3" color="#CBACF9" />
-              </div>
+                <FaArrowRight className="text-purple group-hover/btn:text-purple-light group-hover/btn:translate-x-1 transition-all" />
+              </a>
             </div>
           </div>
         ))}

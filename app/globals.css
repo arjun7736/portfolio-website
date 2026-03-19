@@ -1,10 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-black-100: #000319;
-  --color-black-200: rgba(17, 25, 40, 0.75);
-  --color-white-100: #BEC1DD;
-  --color-purple: #CBACF9;
+  --color-black-100: #000000;
+  --color-black-200: #0a0a0a;
+  --color-black-300: #171717;
+  --color-white-100: #fafafa;
+  --color-white-200: #e5e5e5;
+  --color-white-300: #a3a3a3;
+  --color-purple: #9333ea;
+  --color-purple-light: #d8b4fe;
+  --color-purple-dark: #3b0764;
   
   --font-inter: "Inter", sans-serif;
 
@@ -23,8 +28,8 @@
 }
 
 :root {
-  --background: #000319;
-  --foreground: #ffffff;
+  --background: #000000;
+  --foreground: #fafafa;
 }
 
 body {
@@ -32,26 +37,36 @@ body {
   color: var(--foreground);
   font-family: var(--font-inter);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 @layer base {
   * {
-    @apply border-white-100/10;
+    @apply border-white-300/10;
   }
 }
 
 .grid-background {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
 }
 
 .purple-gradient {
-  background: linear-gradient(90deg, #161A31 0%, #06091F 100%);
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.1) 0%, rgba(10, 10, 10, 1) 100%);
 }
 
 .glassmorphism {
-  background: rgba(17, 25, 40, 0.75);
-  backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.125);
+  background: rgba(10, 10, 10, 0.65);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #fafafa 0%, #a3a3a3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
