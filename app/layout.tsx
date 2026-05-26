@@ -9,8 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Modern Portfolio",
-  description: "A minimalist developer portfolio built with Next.js and Tailwind CSS.",
+  title: "Portfolio",
+  description: "A developer's portfolio built with Next.js and Tailwind CSS.",
 };
 
 export default function RootLayout({

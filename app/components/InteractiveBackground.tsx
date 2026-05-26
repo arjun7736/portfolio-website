@@ -33,7 +33,7 @@ const FloatingParticles = () => {
       {particles.map((p) => (
         <motion.div
           key={p.id}
-          className={`absolute rounded-full ${p.type === 0 ? "bg-purple-light/30 blur-[1px]" : "bg-purple/20"}`}
+          className={`absolute rounded-full ${p.type === 0 ? "bg-purple-light/50 blur-[1px]" : "bg-purple/20"} animate-pulse`}
           style={{ width: p.size, height: p.size }}
           initial={{
             x: p.initX,
