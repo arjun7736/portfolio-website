@@ -1,5 +1,6 @@
 "use client";
 
+import { Globe } from "@/components/ui/globe";
 import { cn } from "@/utils/cn";
 import { motion } from "framer-motion";
 
@@ -116,20 +117,8 @@ export const BentoGridItem = ({
 
           {id === 2 && (
             <div className="mt-5 relative h-full w-full">
-              <div className="absolute inset-0 bg-[url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/World_map_-_low_resolution.svg/1200px-World_map_-_low_resolution.svg.png')] bg-cover opacity-10 filter invert" />
-              <div className="flex gap-2 absolute top-10 left-10">
-                <span className="px-4 py-1.5 bg-white-100/5 backdrop-blur-md rounded-full text-xs font-medium text-white-200 border border-white-300/10 shadow-sm shadow-purple/10">
-                  USA
-                </span>
-                <span className="px-4 py-1.5 bg-white-100/5 backdrop-blur-md rounded-full text-xs font-medium text-white-200 border border-white-300/10 shadow-sm shadow-purple/10">
-                  Russia
-                </span>
-              </div>
-              <div className="flex gap-2 absolute bottom-10 right-10">
-                <span className="px-4 py-1.5 bg-white-100/5 backdrop-blur-md rounded-full text-xs font-medium text-white-200 border border-white-300/10 shadow-sm shadow-purple/10">
-                  Germany
-                </span>
-              </div>
+              <div className="absolute inset-0 bg-cover opacity-10 filter invert" />
+              <Globe className="top-[-70]" />
             </div>
           )}
 
