@@ -11,7 +11,6 @@ const Grid = () => {
             key={i}
             title={item.title}
             description={item.description}
-            // remove icon prop
             className={item.className}
             img={item.img}
             imgClassName={item.imgClassName}
@@ -44,17 +43,17 @@ const gridItems = [
     className: "lg:col-span-2 md:col-span-3 md:row-span-2",
     imgClassName: "",
     titleClassName: "justify-start",
-    img:"",
+    img:"https://media.istockphoto.com/id/177512311/photo/space-background-stars-universe-galaxy-and-nebula.jpg?s=612x612&w=0&k=20&c=Fo9pcwfjUjr2WcBuNPwvjs2zRnXk0xVSQLkhW4JmXlY=",
     spareImg: "",
   },
   {
     id: 3,
     title: "My tech stack",
-    description: "I constantly try to improve",
+    description: "",
     className: "lg:col-span-2 md:col-span-3 md:row-span-2",
     imgClassName: "",
     titleClassName: "justify-center",
-    img: "",
+    img: "https://images.aloa.co/posts/tech-stack-for-web-development/6577a3fad90e3e00cba0c022_8+%20Common%20Tech%20Stack%20for%20Web%20Development%20A+%20Guide.webp",
     spareImg: "",
   },
   {
@@ -71,7 +70,7 @@ const gridItems = [
   {
     id: 5,
     title: "Currently building a Full-Fledged E-Commerce Website",
-    description: "New Work",
+    description: "",
     className: "md:col-span-3 md:row-span-2",
     imgClassName: "absolute right-0 bottom-0 md:w-96 w-60",
     titleClassName: "justify-center md:justify-start lg:justify-center",

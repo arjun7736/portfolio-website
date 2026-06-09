@@ -3,6 +3,8 @@
 import { Globe } from "@/components/ui/globe";
 import { cn } from "@/utils/cn";
 import { motion } from "framer-motion";
+import Lottie from "lottie-react";
+import animationData from "../../../public/coding.json";
 
 const technologies = [
   "Node.js",
@@ -95,6 +97,9 @@ export const BentoGridItem = ({
               className="object-cover object-center w-full h-full"
             />
           )}
+          {id === 5 && (
+            <Lottie animationData={animationData} loop={true} autoplay={true} />
+          )}
         </div>
         {id === 6 && (
           <div className="absolute z-50 inset-0 flex items-center justify-center text-white font-bold px-4 pointer-events-none text-3xl text-center md:text-4xl lg:text-7xl"></div>
@@ -134,7 +139,7 @@ export const BentoGridItem = ({
                     repeat: Infinity,
                     ease: "linear",
                   }}
-                  className="flex flex-col gap-3 md:gap-3 lg:gap-4"
+                  className="flex flex-col gap-3 md:gap-3 lg:gap-4 bg-white-100/5 backdrop-blur-sm"
                 >
                   {technologies.map((item, i) => (
                     <span
