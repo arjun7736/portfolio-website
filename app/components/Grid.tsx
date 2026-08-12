@@ -1,90 +1,67 @@
+"use client";
+
 import React from "react";
-import { BentoGrid, BentoGridItem } from "./ui/BentoGrid";
+import { motion } from "framer-motion";
 
 const Grid = () => {
+  const technologies = [
+    "React.js", "Next.js", "TypeScript", "Node.js", 
+    "Express.js", "Tailwind CSS", "MongoDB", "PostgreSQL", 
+    "Docker", "AWS", "Redis", "Microservices"
+  ];
+
   return (
-    <section id="about">
-      <BentoGrid className="w-full py-20">
-        {gridItems.map((item, i) => (
-          <BentoGridItem
-            id={item.id}
-            key={i}
-            title={item.title}
-            description={item.description}
-            className={item.className}
-            img={item.img}
-            imgClassName={item.imgClassName}
-            titleClassName={item.titleClassName}
-            spareImg={item.spareImg}
-          />
-        ))}
-      </BentoGrid>
+    <section id="about" className="bg-black text-white w-full py-24 border-b border-white/10">
+      <div className="max-w-[89vw] md:max-w-4xl lg:max-w-[80vw] mx-auto">
+        
+        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
+          
+          {/* Left Column: About Text */}
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            viewport={{ once: true, margin: "-100px" }}
+            className="w-full lg:w-1/2 flex flex-col"
+          >
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 tracking-tighter uppercase">
+              About <span className="text-white/40">Me</span>
+            </h1>
+            <p className="text-white/60 text-lg md:text-xl font-light leading-relaxed mb-6">
+              I am a Backend-Focused Fullstack Developer with a passion for building robust, scalable applications. With a strong foundation in modern web technologies, I specialize in engineering seamless server-side solutions and intuitive user interfaces.
+            </p>
+            <p className="text-white/60 text-lg md:text-xl font-light leading-relaxed">
+              My approach prioritizes clean architecture, performance optimization, and writing code that scales. Whether it's designing RESTful APIs or managing complex state on the frontend, I thrive on turning complex problems into elegant digital solutions.
+            </p>
+          </motion.div>
+
+          {/* Right Column: Tech Stack */}
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
+            viewport={{ once: true, margin: "-100px" }}
+            className="w-full lg:w-1/2 flex flex-col"
+          >
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 tracking-tighter uppercase">
+              Tech <span className="text-white/40">Stack</span>
+            </h1>
+            <div className="flex flex-wrap gap-3">
+              {technologies.map((tech) => (
+                <span 
+                  key={tech} 
+                  className="px-5 py-3 text-sm font-semibold uppercase tracking-widest text-white/80 border border-white/10 rounded-full bg-white/5 hover:bg-white/10 hover:border-white/30 transition-all cursor-default"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+
+        </div>
+      </div>
     </section>
   );
 };
 
 export default Grid;
-
-const gridItems = [
-  {
-    id: 1,
-    title: "I prioritize client collaboration, fostering open communication ",
-    description: "",
-    className: "lg:col-span-3 md:col-span-6 md:row-span-4 lg:min-h-[60vh]",
-    imgClassName: "w-full h-full",
-    titleClassName: "justify-end",
-    img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=1000",
-    spareImg: "",
-  },
-  {
-    id: 2,
-    title: "I'm very flexible with any time zone communications",
-    description: "",
-    className: "lg:col-span-2 md:col-span-3 md:row-span-2",
-    imgClassName: "",
-    titleClassName: "justify-start",
-    img:"https://media.istockphoto.com/id/177512311/photo/space-background-stars-universe-galaxy-and-nebula.jpg?s=612x612&w=0&k=20&c=Fo9pcwfjUjr2WcBuNPwvjs2zRnXk0xVSQLkhW4JmXlY=",
-    spareImg: "",
-  },
-  {
-    id: 3,
-    title: "My tech stack",
-    description: "",
-    className: "lg:col-span-2 md:col-span-3 md:row-span-2",
-    imgClassName: "",
-    titleClassName: "justify-center",
-    img: "https://images.aloa.co/posts/tech-stack-for-web-development/6577a3fad90e3e00cba0c022_8+%20Common%20Tech%20Stack%20for%20Web%20Development%20A+%20Guide.webp",
-    spareImg: "",
-  },
-  {
-    id: 4,
-    title: "Tech enthusiast with a passion for development.",
-    description: "",
-    className: "lg:col-span-2 md:col-span-3 md:row-span-1",
-    imgClassName: "",
-    titleClassName: "justify-start",
-    img: "",
-    spareImg: "",
-  },
-
-  {
-    id: 5,
-    title: "Currently building a Full-Fledged E-Commerce Website",
-    description: "",
-    className: "md:col-span-3 md:row-span-2",
-    imgClassName: "absolute right-0 bottom-0 md:w-96 w-60",
-    titleClassName: "justify-center md:justify-start lg:justify-center",
-    img: "",
-    spareImg: "",
-  },
-  {
-    id: 6,
-    title: "Do you want to start a project together?",
-    description: "",
-    className: "lg:col-span-2 md:col-span-3 md:row-span-1",
-    imgClassName: "",
-    titleClassName: "justify-center md:max-w-full text-center",
-    img: "",
-    spareImg: "",
-  },
-];

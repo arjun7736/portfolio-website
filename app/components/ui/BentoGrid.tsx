@@ -1,30 +1,7 @@
 "use client";
 
-import { Globe } from "@/components/ui/globe";
 import { cn } from "@/utils/cn";
 import { motion } from "framer-motion";
-import Lottie from "lottie-react";
-import animationData from "../../../public/coding.json";
-
-const technologies = [
-  "Node.js",
-  "TypeScript",
-  "JavaScript",
-  "React.js",
-  "Next.js",
-  "MongoDB",
-  "GraphQL",
-];
-
-const seccondRowTech = [
-  "REST",
-  "WebSockets",
-  "Docker",
-  "AWS",
-  "Linux",
-  "Ollama (Local LLM)",
-  "Redis",
-];
 
 export const BentoGrid = ({
   className,
@@ -36,7 +13,7 @@ export const BentoGrid = ({
   return (
     <div
       className={cn(
-        "grid grid-cols-1 md:grid-cols-6 lg:grid-cols-5 md:grid-row-7 gap-4 lg:gap-8 mx-auto",
+        "grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mx-auto",
         className,
       )}
     >
@@ -50,195 +27,71 @@ export const BentoGridItem = ({
   title,
   description,
   id,
-  img,
-  imgClassName,
-  titleClassName,
-  spareImg,
 }: {
   className?: string;
   title?: string | React.ReactNode;
   description?: string | React.ReactNode;
   id?: number;
-  img?: string;
-  imgClassName?: string;
-  titleClassName?: string;
-  spareImg?: string;
 }) => {
+  // Common technologies to display in block 3
+  const technologies = [
+    "React.js", "Next.js", "TypeScript", "Node.js", 
+    "Express.js", "Tailwind CSS", "MongoDB", "PostgreSQL", 
+    "Docker", "AWS", "Redis", "Microservices"
+  ];
+
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut", delay: id ? id * 0.1 : 0 }}
+      viewport={{ once: true, margin: "-50px" }}
       className={cn(
-        "row-span-1 relative overflow-hidden rounded-3xl border border-white-300/10 group/bento transition duration-300 shadow-none justify-between flex flex-col space-y-4 bg-black-200 hover:border-purple/30 hover:shadow-[0_0_30px_rgba(147,51,234,0.1)]",
+        "row-span-1 relative overflow-hidden rounded-[2rem] border border-white/5 bg-[#0a0a0a] group hover:border-white/20 transition-all duration-500 flex flex-col justify-between p-8 lg:p-12",
         className,
       )}
     >
-      <div className={`${id === 6 && "flex justify-center"} h-full`}>
-        <div className="w-full h-full absolute">
-          {img && (
-            <img
-              src={img}
-              alt={img}
-              className={cn(
-                imgClassName,
-                "object-cover object-center ",
-                id === 1 && "opacity-40 grayscale mix-blend-luminosity",
-              )}
-            />
-          )}
-        </div>
-        <div
-          className={`absolute right-0 -bottom-5 ${
-            id === 5 && "w-full opacity-80"
-          } `}
-        >
-          {spareImg && (
-            <img
-              src={spareImg}
-              alt={spareImg}
-              className="object-cover object-center w-full h-full"
-            />
-          )}
-          {id === 5 && (
-            <Lottie animationData={animationData} loop={true} autoplay={true} />
-          )}
-        </div>
-        {id === 6 && (
-          <div className="absolute z-50 inset-0 flex items-center justify-center text-white font-bold px-4 pointer-events-none text-3xl text-center md:text-4xl lg:text-7xl"></div>
-        )}
-
-        <div
-          className={cn(
-            titleClassName,
-            "group-hover/bento:translate-x-2 transition duration-300 relative md:h-full min-h-40 flex flex-col px-5 p-5 lg:p-10",
-          )}
-        >
-          <div className="font-sans font-medium md:max-w-32 tracking-wider text-xs lg:text-sm text-purple z-10 uppercase mb-2">
-            {description}
-          </div>
-          <div
-            className={`font-sans text-lg lg:text-3xl max-w-96 font-medium z-10 text-white-100 tracking-tight leading-snug`}
-          >
-            {title}
-          </div>
-
-          {id === 2 && (
-            <div className="mt-5 relative h-full w-full">
-              <div className="absolute inset-0 bg-cover opacity-10 filter invert" />
-              <Globe className="top-[-70]" />
-            </div>
-          )}
-
-          {id === 3 && (
-            <div className="flex gap-2 lg:gap-4 w-fit absolute -right-3 lg:-right-2 h-full overflow-hidden mask-[linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)] py-4">
-              <div className="flex flex-col gap-3 md:gap-3 lg:gap-4">
-                <motion.div
-                  animate={{
-                    y: [0, -400],
-                  }}
-                  transition={{
-                    duration: 20,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                  className="flex flex-col gap-3 md:gap-3 lg:gap-4 bg-white-100/5 backdrop-blur-sm"
-                >
-                  {technologies.map((item, i) => (
-                    <span
-                      key={i}
-                      className="py-2.5 px-4 text-xs font-medium lg:text-sm opacity-50 
-                      lg:opacity-100 rounded-xl text-center bg-white-100/5 text-white-200 border border-white-300/10 shadow-sm"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                  {/* Duplicate for infinite loop */}
-                  {technologies.map((item, i) => (
-                    <span
-                      key={`dup-${i}`}
-                      className="py-2.5 px-4 text-xs font-medium lg:text-sm opacity-50 
-                      lg:opacity-100 rounded-xl text-center bg-white-100/5 text-white-200 border border-white-300/10 shadow-sm"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </motion.div>
-              </div>
-              <div className="flex flex-col gap-3 md:gap-3 lg:gap-4 mt-10">
-                <motion.div
-                  animate={{
-                    y: [-400, 0],
-                  }}
-                  transition={{
-                    duration: 20,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                  className="flex flex-col gap-3 md:gap-3 lg:gap-4"
-                >
-                  {seccondRowTech.map((item, i) => (
-                    <span
-                      key={i}
-                      className="py-2.5 px-4 text-xs font-medium lg:text-sm opacity-50 
-                      lg:opacity-100 rounded-xl text-center bg-white-100/5 text-white-200 border border-white-300/10 shadow-sm"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                  {/* Duplicate for infinite loop */}
-                  {seccondRowTech.map((item, i) => (
-                    <span
-                      key={`dup-${i}`}
-                      className="py-2.5 px-4 text-xs font-medium lg:text-sm opacity-50 
-                      lg:opacity-100 rounded-xl text-center bg-white-100/5 text-white-200 border border-white-300/10 shadow-sm"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </motion.div>
-              </div>
-            </div>
-          )}
-
-          {id === 5 && (
-            <div className="mt-5 relative w-full h-full">
-              <div className="absolute top-0 right-0 p-5 bg-black-300/50 backdrop-blur-md border border-white-300/10 rounded-xl overflow-hidden shadow-2xl scale-75 origin-top-right group-hover/bento:scale-90 transition-transform duration-500">
-                <pre className="text-[10px] md:text-sm text-white-300 font-mono leading-relaxed">
-                  <code>
-                    {`1  // Importing a single module
-2  import moduleName from
-3  'modulePath';
-4
-5  // Importing multiple modules
-6  import { module1, module2 } from
-7  'modulePath';`}
-                  </code>
-                </pre>
-              </div>
-            </div>
-          )}
-
-          {id === 6 && (
-            <div className="mt-4 relative flex justify-center w-full">
-              <button className="relative group inline-flex h-12 w-full max-w-sm items-center justify-center rounded-lg bg-white-100/10 px-8 py-2 text-sm font-medium text-white-100 backdrop-blur-3xl border border-white-300/20 transition-all duration-300 hover:bg-white-100/20 hover:border-purple/50 focus:outline-none focus:ring-2 focus:ring-purple gap-3">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="transition-transform group-hover:scale-110"
-                >
-                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                </svg>
-                <span>Copy email address</span>
-              </button>
-            </div>
-          )}
-        </div>
+      {/* Editorial Number */}
+      <div className="absolute top-8 right-8 text-white/20 text-sm font-bold tracking-widest font-mono">
+        0{id}
       </div>
-    </div>
+
+      <div className="flex flex-col h-full z-10 relative mt-8">
+        <div className="text-white/40 text-xs tracking-widest uppercase font-semibold mb-4">
+          {description}
+        </div>
+        
+        {/* Dynamic content based on block type */}
+        {id === 3 ? (
+          <div className="flex flex-col h-full justify-between">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white leading-tight uppercase mb-8">
+              {title}
+            </h2>
+            <div className="flex flex-wrap gap-3">
+              {technologies.map((tech) => (
+                <span key={tech} className="px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white/60 border border-white/10 rounded-full bg-white/5">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        ) : id === 6 ? (
+          <div className="flex flex-col items-center justify-center h-full text-center">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white leading-none uppercase mb-8 max-w-lg">
+              {title}
+            </h2>
+            <a href="mailto:arjunvengassery123@gmail.com">
+              <button className="inline-flex h-14 items-center justify-center rounded-full bg-white px-10 py-2 text-sm font-bold uppercase tracking-widest text-black hover:scale-105 transition-transform duration-300">
+                Copy Email
+              </button>
+            </a>
+          </div>
+        ) : (
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tighter text-white leading-tight uppercase max-w-md">
+            {title}
+          </h2>
+        )}
+      </div>
+    </motion.div>
   );
 };

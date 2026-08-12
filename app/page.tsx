@@ -22,7 +22,6 @@ export default function Home() {
         <Grid />
         <RecentProjects />
         <Experience />
-        <Approach />
         <Footer />
       </div>
     </main>

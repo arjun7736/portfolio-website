@@ -1,44 +1,47 @@
+"use client";
+
 import React from "react";
-import { cn } from "@/utils/cn";
+import { motion } from "framer-motion";
 
 const Experience = () => {
   return (
-    <div className="py-20 w-full" id="experience">
-      <h1 className="heading text-center text-4xl lg:text-5xl font-bold mb-16 tracking-tight text-white-100">
-        My <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-light to-purple">
-          work experience
-        </span>
-      </h1>
+    <div className="py-24 w-full bg-black text-white" id="experience">
+      <div className="max-w-[89vw] md:max-w-4xl lg:max-w-[80vw] mx-auto">
+        <h1 className="text-4xl md:text-6xl font-bold mb-20 tracking-tighter uppercase border-b border-white/10 pb-8">
+          Work <span className="text-white/40">Experience</span>
+        </h1>
 
-      <div className="w-full mt-12 grid lg:grid-cols-2 grid-cols-1 gap-8 max-w-7xl mx-auto px-4 sm:px-6">
-        {workExperience.map((card) => (
-          <div
-            key={card.id}
-            className="group relative flex-1 text-white border border-white-300/10 bg-black-200 p-6 lg:p-10 rounded-3xl hover:border-purple/30 transition-all duration-300 hover:shadow-[0_0_30px_rgba(147,51,234,0.05)] overflow-hidden"
-          >
-            {/* Background glowing effect */}
-            <div className="absolute -inset-0.5 bg-gradient-to-r from-purple/0 via-purple/10 to-purple/0 opacity-0 group-hover:opacity-100 transition duration-500 blur-xl pointer-events-none" />
-            
-            <div className="relative z-10 flex lg:flex-row flex-col lg:items-center gap-6 md:gap-8">
-              <div className="flex-shrink-0 flex items-center justify-center w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-2xl bg-white-100/5 backdrop-blur-md border border-white-300/10 shadow-sm p-3">
-                <img
-                  src={card.thumbnail}
-                  alt={card.title}
-                  className="w-full h-full object-contain"
-                />
+        <div className="flex flex-col">
+          {workExperience.map((card, index) => (
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut", delay: index * 0.1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              key={card.id}
+              className="group flex flex-col md:flex-row border-b border-white/10 py-12 hover:bg-white/5 transition-colors px-4 -mx-4"
+            >
+              {/* Year/Duration placeholder - assuming current layout doesn't have it, we'll just style the role */}
+              <div className="w-full md:w-1/3 mb-6 md:mb-0 pr-8">
+                <span className="text-white/40 text-sm tracking-widest uppercase font-semibold block mb-2">
+                  0{card.id}
+                </span>
+                <h3 className="text-2xl font-bold tracking-tight text-white group-hover:pl-2 transition-all duration-300">
+                  {card.title.split(" - ")[0]}
+                </h3>
+                <p className="text-white/40 mt-1 font-medium group-hover:pl-2 transition-all duration-300 delay-75">
+                  {card.title.split(" - ")[1]}
+                </p>
               </div>
               
-              <div className="flex-1">
-                <h1 className="text-start text-xl md:text-2xl font-bold text-white-100 tracking-tight group-hover:text-purple-light transition-colors duration-300">
-                  {card.title}
-                </h1>
-                <p className="text-start text-white-300 mt-3 font-normal leading-relaxed text-sm lg:text-base">
+              <div className="w-full md:w-2/3">
+                <p className="text-white/60 text-lg leading-relaxed font-light">
                   {card.desc}
                 </p>
               </div>
-            </div>
-          </div>
-        ))}
+            </motion.div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -49,30 +52,12 @@ export default Experience;
 const workExperience = [
   {
     id: 1,
-    title: "Frontend Engineer Intern",
-    desc: "Assisted in the development of a web-based platform using React.js, enhancing interactivity and performance.",
-    className: "md:col-span-2",
-    thumbnail: "/exp1.svg",
+    title: "Fullstack Engineer - Ashcorp Technologies",
+    desc: "Worked on production-grade applications using Node.js, Express.js, TypeScript, Next.js, and AWS. Contributed to a scalable fitness monitoring platform and a Learning Management System with secure RESTful APIs, JWT auth, and RBAC.",
   },
   {
     id: 2,
-    title: "Mobile App Dev - JSM Tech",
-    desc: "Designed and developed mobile app for both iOS & Android platforms using React Native, achieving a 5-star rating.",
-    className: "md:col-span-2",
-    thumbnail: "/exp2.svg",
-  },
-  {
-    id: 3,
-    title: "Freelance App Dev Project",
-    desc: "Led the dev of a mobile app for a client, from initial consultation to final deployment on app stores.",
-    className: "md:col-span-2",
-    thumbnail: "/exp3.svg",
-  },
-  {
-    id: 4,
-    title: "Lead Frontend Developer",
-    desc: "Developed and maintained user-facing features using modern frontend technologies. Architected scalable CSS.",
-    className: "md:col-span-2",
-    thumbnail: "/exp4.svg",
-  },
+    title: "Backend Engineer - Master n Masters",
+    desc: "Developed and maintained Backend Services using Node.js and TypeScript, applying Clean Architecture and microservices principles. Designed secure RESTful APIs supporting web and game applications, integrating Razorpay and Google Auth.",
+  }
 ];
