@@ -12,7 +12,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: "Arjun",
   description: "A developer's portfolio built with Next.js and Tailwind CSS.",
 };
 

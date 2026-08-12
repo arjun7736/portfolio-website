@@ -40,7 +40,15 @@ const ScrambleText = ({ hoverText, defaultText, isHovered }: { hoverText: string
 };
 
 const Hero = () => {
-  const [isHovered, setIsHovered] = useState(false);
+  const [isActive, setIsActive] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsActive(prev => !prev);
+    }, 2000); // Toggle every 2 seconds
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="pb-20 pt-36 relative min-h-screen flex items-center justify-center bg-black">
@@ -63,13 +71,11 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}
             className="text-center text-6xl md:text-8xl lg:text-[10rem] font-bold leading-none tracking-tighter text-white uppercase cursor-default"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
           >
-            <ScrambleText hoverText="FULLSTACK" defaultText="BACKEND" isHovered={isHovered} />
+            <ScrambleText hoverText="FULLSTACK" defaultText="BACKEND" isHovered={isActive} />
             <br />
             <span className="text-white/40">
-              <ScrambleText hoverText="ENGINEER" defaultText="FOCUSED" isHovered={isHovered} />
+              <ScrambleText hoverText="ENGINEER" defaultText="FOCUSED" isHovered={isActive} />
             </span>
           </motion.h1>
 

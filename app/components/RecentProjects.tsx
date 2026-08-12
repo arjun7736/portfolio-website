@@ -1,8 +1,54 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { FaArrowRight } from "react-icons/fa6";
 import { motion } from "framer-motion";
+
+const ProjectImageCarousel = ({ images }: { images: string[] }) => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    if (images.length <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % images.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [images]);
+
+  if (images.length === 1) {
+    return (
+      <img
+        src={images[0]}
+        alt="Project screenshot"
+        className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
+      />
+    );
+  }
+
+  return (
+    <>
+      {images.map((img, index) => (
+        <img
+          key={img}
+          src={img}
+          alt={`Project screenshot ${index + 1}`}
+          className={`absolute top-0 left-0 w-full h-full object-cover group-hover:scale-105 transition-all duration-1000 ease-in-out ${
+            index === currentIndex ? "opacity-80 group-hover:opacity-100 z-0" : "opacity-0 -z-10"
+          }`}
+        />
+      ))}
+      
+      <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-20">
+        {images.map((_, index) => (
+          <div 
+            key={index} 
+            className={`w-2 h-2 rounded-full transition-all duration-300 ${index === currentIndex ? "bg-white scale-125 shadow-[0_0_8px_rgba(255,255,255,0.8)]" : "bg-white/30"}`} 
+          />
+        ))}
+      </div>
+    </>
+  );
+};
 
 const RecentProjects = () => {
   return (
@@ -24,12 +70,8 @@ const RecentProjects = () => {
             >
               {/* Image Container */}
               <div id={`project-img-${index}`} className="w-full lg:w-3/5 aspect-video bg-[#111] rounded-xl overflow-hidden relative border border-white/5 group-hover:border-white/20 transition-colors duration-500">
-                <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 mix-blend-overlay" />
-                <img
-                  src={item.img}
-                  alt={item.title}
-                  className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
-                />
+                <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 mix-blend-overlay pointer-events-none" />
+                <ProjectImageCarousel images={item.images || [item.img]} />
               </div>
 
               {/* Text Container */}
@@ -69,6 +111,7 @@ const projects = [
     id: 1,
     title: "Data Structures & Algorithms Visualiser",
     des: "An interactive visualizer for common data structures and algorithms, helping developers and students understand complex operations step-by-step.",
+    images: ["/algo1.png", "/algo2.png", "/algo3.png", "/algo4.png"],
     img: "/p1.svg",
     iconLists: [],
     link: "https://github.com/arjun7736/ds-visualiser",
