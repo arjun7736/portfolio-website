@@ -24,7 +24,7 @@ const Grid = () => {
             viewport={{ once: true, margin: "-100px" }}
             className="w-full lg:w-1/2 flex flex-col"
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 tracking-tighter uppercase">
+            <h1 id="about-me-heading" className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 tracking-tighter uppercase">
               About <span className="text-white/40">Me</span>
             </h1>
             <p className="text-white/60 text-lg md:text-xl font-light leading-relaxed mb-6">
@@ -47,9 +47,10 @@ const Grid = () => {
               Tech <span className="text-white/40">Stack</span>
             </h1>
             <div className="flex flex-wrap gap-3">
-              {technologies.map((tech) => (
+              {technologies.map((tech, index) => (
                 <span 
                   key={tech} 
+                  id={`tech-stack-${index}`}
                   className="px-5 py-3 text-sm font-semibold uppercase tracking-widest text-white/80 border border-white/10 rounded-full bg-white/5 hover:bg-white/10 hover:border-white/30 transition-all cursor-default"
                 >
                   {tech}

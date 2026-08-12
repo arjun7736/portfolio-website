@@ -15,7 +15,7 @@ const Hero = () => {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 mb-8"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-white/50"></span>
+            <span id="magic-dot-start" className="w-3 h-3 rounded-full opacity-0"></span>
             <span className="text-xs tracking-widest uppercase text-white/60 font-medium">
               Arjun V.
             </span>

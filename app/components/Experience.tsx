@@ -7,7 +7,7 @@ const Experience = () => {
   return (
     <div className="py-24 w-full bg-black text-white" id="experience">
       <div className="max-w-[89vw] md:max-w-4xl lg:max-w-[80vw] mx-auto">
-        <h1 className="text-4xl md:text-6xl font-bold mb-20 tracking-tighter uppercase border-b border-white/10 pb-8">
+        <h1 id="experience-heading" className="text-4xl md:text-6xl font-bold mb-20 tracking-tighter uppercase border-b border-white/10 pb-8">
           Work <span className="text-white/40">Experience</span>
         </h1>
 

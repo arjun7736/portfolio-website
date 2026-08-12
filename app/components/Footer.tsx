@@ -24,7 +24,7 @@ const Footer = () => {
           </p>
           
           <a href="mailto:arjunvengassery123@gmail.com" className="inline-block group">
-            <button className="relative inline-flex h-16 items-center justify-center rounded-full bg-white px-12 py-4 text-lg font-bold uppercase tracking-widest text-black transition-transform hover:scale-105 focus:outline-none">
+            <button id="footer-button" className="relative inline-flex h-16 items-center justify-center rounded-full bg-white px-12 py-4 text-lg font-bold uppercase tracking-widest text-black transition-transform hover:scale-105 focus:outline-none">
               Get in Touch
             </button>
           </a>
