@@ -1,10 +1,47 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { FaArrowRight } from "react-icons/fa6";
 import { motion } from "framer-motion";
 
+const ScrambleText = ({ hoverText, defaultText, isHovered }: { hoverText: string, defaultText: string, isHovered: boolean }) => {
+  const [displayText, setDisplayText] = useState(defaultText);
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+  useEffect(() => {
+    let iteration = 0;
+    const target = isHovered ? hoverText : defaultText;
+    
+    const interval = setInterval(() => {
+      setDisplayText(
+        target
+          .split("")
+          .map((letter, index) => {
+            if (index < iteration) {
+              return target[index];
+            }
+            if (letter === " ") return " ";
+            return letters[Math.floor(Math.random() * 26)];
+          })
+          .join("")
+      );
+
+      if (iteration >= target.length) {
+        clearInterval(interval);
+      }
+
+      iteration += 1 / 3;
+    }, 40);
+
+    return () => clearInterval(interval);
+  }, [isHovered, hoverText, defaultText]);
+
+  return <>{displayText}</>;
+};
+
 const Hero = () => {
+  const [isHovered, setIsHovered] = useState(false);
+
   return (
     <div className="pb-20 pt-36 relative min-h-screen flex items-center justify-center bg-black">
       <div className="flex justify-center relative z-20 w-full">
@@ -25,11 +62,15 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}
-            className="text-center text-6xl md:text-8xl lg:text-[10rem] font-bold leading-none tracking-tighter text-white uppercase"
+            className="text-center text-6xl md:text-8xl lg:text-[10rem] font-bold leading-none tracking-tighter text-white uppercase cursor-default"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
           >
-            Backend
+            <ScrambleText hoverText="FULLSTACK" defaultText="BACKEND" isHovered={isHovered} />
             <br />
-            <span className="text-white/40">Focused</span>
+            <span className="text-white/40">
+              <ScrambleText hoverText="ENGINEER" defaultText="FOCUSED" isHovered={isHovered} />
+            </span>
           </motion.h1>
 
           <motion.p 
