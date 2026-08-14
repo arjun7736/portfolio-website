@@ -146,8 +146,9 @@ const projects = [
     des: "A diagnostic tool to help developers identify and debug performance bottlenecks in their Node.js applications.",
     img: "/p3.svg",
     iconLists: [],
+    images:["/slow.png","slow2.png"],
     link: "https://github.com/arjun7736/why-slow",
-    liveLink: "https://www.npmjs.com/package/why-slow",
+    liveLink: "https://www.npmjs.com/package/why-api-slow",
   },
   {
     id: 4,
@@ -155,6 +156,7 @@ const projects = [
     des: "A Redis-powered rate-limiting middleware for Express to protect APIs from abuse and DoS attacks in distributed environments.",
     img: "/p4.svg",
     iconLists: [],
+    images:["/limiter1.png","limiter2.png"],
     link: "https://github.com/arjun7736/express-smart-limiter",
     liveLink: "https://www.npmjs.com/package/express-smart-limiter",
   },
@@ -164,6 +166,7 @@ const projects = [
     des: "A TypeScript CLI tool that analyzes JS/TS codebases for performance bottlenecks and security risks like console leaks, blocking loops, and hardcoded secrets.",
     img: "/p1.svg",
     iconLists: [],
+    images:["/scan1.png", "/scan2.png"],
     link: "https://github.com/arjun7736/perf-scan",
   },
   {
