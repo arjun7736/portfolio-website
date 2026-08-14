@@ -53,11 +53,19 @@ const workExperience = [
   {
     id: 1,
     title: "Fullstack Engineer - Ashcorp Technologies",
-    desc: "Worked on production-grade applications using Node.js, Express.js, TypeScript, Next.js, and AWS. Contributed to a scalable fitness monitoring platform and a Learning Management System with secure RESTful APIs, JWT auth, and RBAC.",
+    desc: (
+      <>
+        Worked on production-grade applications using <span className="text-white font-medium">Node.js, Express.js, TypeScript, Next.js, and AWS</span>. Successfully developed and delivered two major projects: an internal <span className="text-white font-medium">Learning Management System (LMS)</span> and <span className="text-white font-medium">'Twofit'</span>, a scalable fitness tracking application utilizing secure RESTful APIs, JWT auth, and RBAC. Currently spearheading development on <span className="text-white font-medium">two additional new projects</span>.
+      </>
+    ),
   },
   {
     id: 2,
     title: "Backend Engineer - Master n Masters",
-    desc: "Developed and maintained Backend Services using Node.js and TypeScript, applying Clean Architecture and microservices principles. Designed secure RESTful APIs supporting web and game applications, integrating Razorpay and Google Auth.",
+    desc: (
+      <>
+        Developed and maintained Backend Services using <span className="text-white font-medium">Node.js and TypeScript</span>, applying Clean Architecture and microservices principles. Created <span className="text-white font-medium">backend APIs for a mobile game</span> ensuring seamless data sync. Designed secure RESTful APIs supporting web applications, and managed <span className="text-white font-medium">data validation for student, school, and admin portals</span>. Integrated third-party services like <span className="text-white font-medium">Razorpay and Google Auth</span>.
+      </>
+    ),
   }
 ];

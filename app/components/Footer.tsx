@@ -39,7 +39,7 @@ const Footer = () => {
             {socialMedia.map((info) => (
               <a
                 key={info.id}
-                href="#"
+                href={info.link}
                 className="text-white/40 hover:text-white transition-colors duration-300"
               >
                 {info.icon}
@@ -55,9 +55,8 @@ const Footer = () => {
 export default Footer;
 
 const socialMedia = [
-  { id: 1, icon: <FaInstagram className="text-2xl" /> },
-  { id: 2, icon: <FaTwitter className="text-2xl" /> },
-  { id: 3, icon: <FaGithub className="text-2xl" /> },
-  { id: 4, icon: <FaWhatsapp className="text-2xl" /> },
-  { id: 5, icon: <FaLinkedin className="text-2xl" /> },
+  { id: 1, icon: <FaInstagram className="text-2xl" /> ,link:"https://www.instagram.com/i.am._arjun?igsh=ZDJmMjh6M3QyMjdj"},
+  { id: 3, icon: <FaGithub className="text-2xl" /> ,link:"https://github.com/arjun7736"},
+  { id: 4, icon: <FaWhatsapp className="text-2xl" /> ,link:"https://wa.me/+917736526154"},
+  { id: 5, icon: <FaLinkedin className="text-2xl" /> ,link:"https://www.linkedin.com/in/arjun-vengassery/"},
 ];
