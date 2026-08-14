@@ -86,15 +86,29 @@ const RecentProjects = () => {
                   {item.des}
                 </p>
 
-                <a
-                  href={item.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-widest hover:gap-5 transition-all w-fit"
-                >
-                  <span>View Project</span>
-                  <FaArrowRight />
-                </a>
+                <div className="flex flex-wrap items-center gap-6">
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:gap-4 transition-all w-fit"
+                  >
+                    <span>View Source</span>
+                    <FaArrowRight />
+                  </a>
+
+                  {item.liveLink && (
+                    <a
+                      href={item.liveLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:gap-4 transition-all w-fit text-white/80 hover:text-white"
+                    >
+                      <span>Live / NPM</span>
+                      <FaArrowRight />
+                    </a>
+                  )}
+                </div>
               </div>
             </motion.div>
           ))}
@@ -115,13 +129,15 @@ const projects = [
     img: "/p1.svg",
     iconLists: [],
     link: "https://github.com/arjun7736/ds-visualiser",
+    liveLink: "https://ds-visualiser-self.vercel.app",
   },
   {
     id: 2,
     title: "Online Code Compiler",
     des: "A full-stack online code editor and compiler that supports multiple languages, providing a seamless in-browser coding experience.",
     img: "/p2.svg",
-    iconLists: [],
+    images: ["/code1.png", "/code2.png", "/code3.png", "/code4.png"],
+    iconLists:[],
     link: "https://github.com/arjun7736/code-compiler",
   },
   {
@@ -131,6 +147,7 @@ const projects = [
     img: "/p3.svg",
     iconLists: [],
     link: "https://github.com/arjun7736/why-slow",
+    liveLink: "https://www.npmjs.com/package/why-slow",
   },
   {
     id: 4,
@@ -139,6 +156,7 @@ const projects = [
     img: "/p4.svg",
     iconLists: [],
     link: "https://github.com/arjun7736/express-smart-limiter",
+    liveLink: "https://www.npmjs.com/package/express-smart-limiter",
   },
   {
     id: 5,
@@ -154,6 +172,7 @@ const projects = [
     des: "A fast and efficient command-line based Todo application for managing daily tasks seamlessly from the terminal.",
     img: "/p2.svg",
     iconLists: [],
+    images: ["/todo1.png", "/todo2.png", "/todo3.png", "/todo4.png"],
     link: "https://github.com/arjun7736/cli_todo",
   }
 ];
