@@ -62,7 +62,7 @@ const Hero = () => {
           >
             <span id="magic-dot-start" className="w-3 h-3 rounded-full opacity-0"></span>
             <span className="text-xs tracking-widest uppercase text-white/60 font-medium">
-              Arjun V.
+              Arjun V
             </span>
           </motion.div>
 

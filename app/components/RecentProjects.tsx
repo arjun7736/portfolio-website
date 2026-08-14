@@ -33,16 +33,18 @@ const ProjectImageCarousel = ({ images }: { images: string[] }) => {
           src={img}
           alt={`Project screenshot ${index + 1}`}
           className={`absolute top-0 left-0 w-full h-full object-cover group-hover:scale-105 transition-all duration-1000 ease-in-out ${
-            index === currentIndex ? "opacity-80 group-hover:opacity-100 z-0" : "opacity-0 -z-10"
+            index === currentIndex
+              ? "opacity-80 group-hover:opacity-100 z-0"
+              : "opacity-0 -z-10"
           }`}
         />
       ))}
-      
+
       <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-20">
         {images.map((_, index) => (
-          <div 
-            key={index} 
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${index === currentIndex ? "bg-white scale-125 shadow-[0_0_8px_rgba(255,255,255,0.8)]" : "bg-white/30"}`} 
+          <div
+            key={index}
+            className={`w-2 h-2 rounded-full transition-all duration-300 ${index === currentIndex ? "bg-white scale-125 shadow-[0_0_8px_rgba(255,255,255,0.8)]" : "bg-white/30"}`}
           />
         ))}
       </div>
@@ -57,7 +59,7 @@ const RecentProjects = () => {
         <h1 className="text-4xl md:text-6xl font-bold mb-20 tracking-tighter uppercase border-b border-white/10 pb-8">
           Selected <span className="text-white/40">Work</span>
         </h1>
-        
+
         <div className="flex flex-col gap-24">
           {projects.map((item, index) => (
             <motion.div
@@ -66,10 +68,13 @@ const RecentProjects = () => {
               transition={{ duration: 0.7, ease: "easeOut" }}
               viewport={{ once: true, margin: "-100px" }}
               key={item.id}
-              className={`flex flex-col ${index % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-8 lg:gap-16 items-center group`}
+              className={`flex flex-col ${index % 2 !== 0 ? "lg:flex-row-reverse" : "lg:flex-row"} gap-8 lg:gap-16 items-center group`}
             >
               {/* Image Container */}
-              <div id={`project-img-${index}`} className="w-full lg:w-3/5 aspect-video bg-[#111] rounded-xl overflow-hidden relative border border-white/5 group-hover:border-white/20 transition-colors duration-500">
+              <div
+                id={`project-img-${index}`}
+                className="w-full lg:w-3/5 aspect-video bg-[#111] rounded-xl overflow-hidden relative border border-white/5 group-hover:border-white/20 transition-colors duration-500"
+              >
                 <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 mix-blend-overlay pointer-events-none" />
                 <ProjectImageCarousel images={item.images || [item.img]} />
               </div>
@@ -137,7 +142,7 @@ const projects = [
     des: "A full-stack online code editor and compiler that supports multiple languages, providing a seamless in-browser coding experience.",
     img: "/p2.svg",
     images: ["/code1.png", "/code2.png", "/code3.png", "/code4.png"],
-    iconLists:[],
+    iconLists: [],
     link: "https://github.com/arjun7736/code-compiler",
   },
   {
@@ -146,7 +151,7 @@ const projects = [
     des: "A diagnostic tool to help developers identify and debug performance bottlenecks in their Node.js applications.",
     img: "/p3.svg",
     iconLists: [],
-    images:["/slow.png","slow2.png"],
+    images: ["/slow.png", "slow2.png"],
     link: "https://github.com/arjun7736/why-slow",
     liveLink: "https://www.npmjs.com/package/why-api-slow",
   },
@@ -156,7 +161,7 @@ const projects = [
     des: "A Redis-powered rate-limiting middleware for Express to protect APIs from abuse and DoS attacks in distributed environments.",
     img: "/p4.svg",
     iconLists: [],
-    images:["/limiter1.png","limiter2.png"],
+    images: ["/limiter1.png", "limiter2.png"],
     link: "https://github.com/arjun7736/express-smart-limiter",
     liveLink: "https://www.npmjs.com/package/express-smart-limiter",
   },
@@ -166,7 +171,7 @@ const projects = [
     des: "A TypeScript CLI tool that analyzes JS/TS codebases for performance bottlenecks and security risks like console leaks, blocking loops, and hardcoded secrets.",
     img: "/p1.svg",
     iconLists: [],
-    images:["/scan1.png", "/scan2.png"],
+    images: ["/scan1.png", "/scan2.png"],
     link: "https://github.com/arjun7736/perf-scan",
   },
   {
@@ -177,5 +182,5 @@ const projects = [
     iconLists: [],
     images: ["/todo1.png", "/todo2.png", "/todo3.png", "/todo4.png"],
     link: "https://github.com/arjun7736/cli_todo",
-  }
+  },
 ];
