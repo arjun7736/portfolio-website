@@ -58,6 +58,15 @@ const Hero = () => {
     return () => clearInterval(interval);
   }, []);
 
+  const handleViewProjectsClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const section = document.getElementById("projects");
+    if (section) {
+      const top = section.getBoundingClientRect().top + window.scrollY - 100;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+  };
+
   return (
     <div className="pb-20 pt-36 relative min-h-screen flex items-center justify-center bg-black">
       {/* Full viewport width container for background lighting breaking out of max-w-7xl */}
@@ -124,7 +133,7 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut", delay: 0.3 }}
           >
-            <a href="#projects" className="inline-block group">
+            <a href="#projects" onClick={handleViewProjectsClick} className="inline-block group">
               <button className="relative inline-flex h-14 items-center justify-center rounded-full bg-white px-10 py-2 text-sm font-semibold text-black transition-transform hover:scale-105 focus:outline-none gap-3">
                 <span>View Projects</span>
                 <FaArrowRight className="transition-transform group-hover:translate-x-1" />
