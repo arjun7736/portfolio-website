@@ -181,11 +181,12 @@ export const MagicDot = () => {
       }
 
       for (let i = 0; i < 6; i++) {
-        const projEl = document.getElementById(`project-img-${i}`);
+        const projEl = document.getElementById(`project-title-${i}`);
         if (projEl) {
           const rect = projEl.getBoundingClientRect();
           const absoluteTop = rect.top + window.scrollY;
           newTargets.push({
+            id: `project-title-${i}`,
             x: rect.left + rect.width / 2,
             y: absoluteTop,
             scrollY: absoluteTop - window.innerHeight / 2,
@@ -194,6 +195,8 @@ export const MagicDot = () => {
           });
         }
       }
+
+
 
       const expEl = document.getElementById("experience-heading");
       if (expEl) {

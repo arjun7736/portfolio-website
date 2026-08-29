@@ -57,7 +57,9 @@ const RecentProjects = () => {
     <div className="py-24 w-full bg-black text-white" id="projects">
       <div className="max-w-[89vw] md:max-w-4xl lg:max-w-[80vw] mx-auto">
         <h1 className="text-4xl md:text-6xl font-bold mb-20 tracking-tighter uppercase border-b border-white/10 pb-8">
-          Selected <span className="text-white/40">Work</span>
+          <span id="selected-work-heading" className="inline-block">
+            Selected <span className="text-white/40">Work</span>
+          </span>
         </h1>
 
         <div className="flex flex-col gap-24">
@@ -85,7 +87,9 @@ const RecentProjects = () => {
                   0{item.id}
                 </span>
                 <h2 className="text-3xl lg:text-4xl font-bold tracking-tight mb-6">
-                  {item.title}
+                  <span id={`project-title-${index}`} className="inline-block">
+                    {item.title}
+                  </span>
                 </h2>
                 <p className="text-white/60 text-base lg:text-lg mb-10 leading-relaxed font-light">
                   {item.des}
