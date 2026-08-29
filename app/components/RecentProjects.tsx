@@ -56,33 +56,45 @@ const RecentProjects = () => {
   return (
     <div className="py-24 w-full bg-black text-white" id="projects">
       <div className="max-w-[89vw] md:max-w-4xl lg:max-w-[80vw] mx-auto">
-        <h1 className="text-4xl md:text-6xl font-bold mb-20 tracking-tighter uppercase border-b border-white/10 pb-8">
+        <motion.h1 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          viewport={{ once: true, margin: "-80px" }}
+          className="text-4xl md:text-6xl font-bold mb-20 tracking-tighter uppercase border-b border-white/10 pb-8"
+        >
           <span id="selected-work-heading" className="inline-block">
             Selected <span className="text-white/40">Work</span>
           </span>
-        </h1>
+        </motion.h1>
 
         <div className="flex flex-col gap-24">
           {projects.map((item, index) => (
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-              viewport={{ once: true, margin: "-100px" }}
+            <div
               key={item.id}
               className={`flex flex-col ${index % 2 !== 0 ? "lg:flex-row-reverse" : "lg:flex-row"} gap-8 lg:gap-16 items-center group`}
             >
               {/* Image Container */}
-              <div
+              <motion.div
+                initial={{ opacity: 0, y: 50, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.7, ease: "easeOut" }}
+                viewport={{ once: true, margin: "-100px" }}
                 id={`project-img-${index}`}
                 className="w-full lg:w-3/5 aspect-video bg-[#111] rounded-xl overflow-hidden relative border border-white/5 group-hover:border-white/20 transition-colors duration-500"
               >
                 <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 mix-blend-overlay pointer-events-none" />
                 <ProjectImageCarousel images={item.images || [item.img]} />
-              </div>
+              </motion.div>
 
               {/* Text Container */}
-              <div className="w-full lg:w-2/5 flex flex-col justify-center">
+              <motion.div 
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}
+                viewport={{ once: true, margin: "-100px" }}
+                className="w-full lg:w-2/5 flex flex-col justify-center"
+              >
                 <span className="text-white/40 text-sm tracking-widest uppercase mb-4 font-semibold">
                   0{item.id}
                 </span>
@@ -118,8 +130,8 @@ const RecentProjects = () => {
                     </a>
                   )}
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
           ))}
         </div>
       </div>

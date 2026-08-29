@@ -48,13 +48,17 @@ const Grid = () => {
             </h1>
             <div className="flex flex-wrap gap-3">
               {technologies.map((tech, index) => (
-                <span 
+                <motion.span 
                   key={tech} 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, ease: "easeOut", delay: index * 0.05 }}
+                  viewport={{ once: true, margin: "-50px" }}
                   id={`tech-stack-${index}`}
-                  className="px-5 py-3 text-sm font-semibold uppercase tracking-widest text-white/80 border border-white/10 rounded-full bg-white/5 hover:bg-white/10 hover:border-white/30 transition-all cursor-default"
+                  className="px-5 py-3 text-sm font-semibold uppercase tracking-widest text-white/80 border border-white/10 rounded-full bg-white/5 hover:bg-white/10 hover:border-white/30 transition-all cursor-default inline-block"
                 >
                   {tech}
-                </span>
+                </motion.span>
               ))}
             </div>
           </motion.div>
