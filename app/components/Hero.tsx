@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { FaArrowRight } from "react-icons/fa6";
 import { motion } from "framer-motion";
+import { Spotlight } from "./ui/Spotlight";
 
 const ScrambleText = ({ hoverText, defaultText, isHovered }: { hoverText: string, defaultText: string, isHovered: boolean }) => {
   const [displayText, setDisplayText] = useState(defaultText);
@@ -43,6 +44,13 @@ const Hero = () => {
   const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      window.scrollTo(0, 0);
+    }
+
     const interval = setInterval(() => {
       setIsActive(prev => !prev);
     }, 2000); // Toggle every 2 seconds
@@ -52,6 +60,29 @@ const Hero = () => {
 
   return (
     <div className="pb-20 pt-36 relative min-h-screen flex items-center justify-center bg-black">
+      {/* Full viewport width container for background lighting breaking out of max-w-7xl */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-screen h-full pointer-events-none overflow-hidden z-0">
+        {/* Soft top-right ambient glow */}
+        <div 
+          className="absolute top-0 right-0 w-[1000px] h-[1000px] pointer-events-none rounded-full"
+          style={{
+            background: "radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(0, 0, 0, 0) 75%)",
+            filter: "blur(60px)",
+          }}
+        />
+
+        {/* Spotlight with smooth radial mask */}
+        <div 
+          className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-10" 
+          style={{ 
+            transform: "scaleX(-1)",
+            WebkitMaskImage: "radial-gradient(circle at 0% 0%, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 85%)",
+            maskImage: "radial-gradient(circle at 0% 0%, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 85%)"
+          }}
+        >
+          <Spotlight className="-top-40 left-0 md:left-0 md:-top-32 w-[180%] lg:w-[140%] h-[200%] scale-125 md:scale-150 origin-top-left" fill="white" />
+        </div>
+      </div>
       <div className="flex justify-center relative z-20 w-full">
         <div className="max-w-[89vw] md:max-w-4xl lg:max-w-[80vw] flex flex-col items-center justify-center">
           <motion.div 

@@ -11,12 +11,13 @@ export const Spotlight = ({
   return (
     <svg
       className={cn(
-        "animate-spotlight pointer-events-none absolute z-1 h-[169%] w-[138%] lg:w-[84%] opacity-0",
+        "animate-spotlight pointer-events-none absolute z-1 h-[169%] w-[138%] lg:w-[84%] opacity-0 overflow-visible",
         className
       )}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 3787 2842"
       fill="none"
+      style={{ overflow: "visible" }}
     >
       <g filter="url(#filter)">
         <ellipse
@@ -32,10 +33,10 @@ export const Spotlight = ({
       <defs>
         <filter
           id="filter"
-          x="0.860352"
-          y="0.838989"
-          width="3785.16"
-          height="2840.26"
+          x="-500"
+          y="-500"
+          width="4800"
+          height="3800"
           filterUnits="userSpaceOnUse"
           colorInterpolationFilters="sRGB"
         >
