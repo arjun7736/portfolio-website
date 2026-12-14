@@ -42,10 +42,8 @@ const Experience = () => {
                 </p>
               </div>
               
-              <div className="w-full md:w-2/3">
-                <p className="text-white/60 text-lg leading-relaxed font-light">
-                  {card.desc}
-                </p>
+              <div className="w-full md:w-2/3 space-y-4 text-white/60 text-lg leading-relaxed font-light">
+                {card.desc}
               </div>
             </motion.div>
           ))}
@@ -63,7 +61,26 @@ const workExperience = [
     title: "Fullstack Engineer - Ashcorp Technologies",
     desc: (
       <>
-        Worked on production-grade applications using <span className="text-white font-medium">Node.js, Express.js, TypeScript, Next.js, and AWS</span>. Successfully developed and delivered two major projects: an internal <span className="text-white font-medium">Learning Management System (LMS)</span> and <span className="text-white font-medium">'Twofit'</span>, a scalable fitness tracking application utilizing secure RESTful APIs, JWT auth, and RBAC. Currently spearheading development on <span className="text-white font-medium">two additional new projects</span>.
+        <p>
+          Built and delivered <strong className="font-semibold text-white">more than five web applications</strong>.
+        </p>
+        <ul className="list-disc space-y-3 pl-5 marker:text-white/40">
+          <li>
+            <strong className="block font-semibold text-white/90">Full-stack development</strong>
+            Built Next.js and React interfaces and developed REST APIs with Node.js,
+            NestJS, and Express.js. Used TypeScript across the stack.
+          </li>
+          <li>
+            <strong className="block font-semibold text-white/90">Databases and access control</strong>
+            Integrated PostgreSQL and MongoDB for relational and document data.
+            Implemented JWT authentication and role-based access control.
+          </li>
+          <li>
+            <strong className="block font-semibold text-white/90">Deployment and storage</strong>
+            Deployed multiple web apps on Hostinger and DigitalOcean and used
+            Amazon S3 for application storage.
+          </li>
+        </ul>
       </>
     ),
   },
@@ -71,9 +88,9 @@ const workExperience = [
     id: 2,
     title: "Backend Engineer - Master n Masters",
     desc: (
-      <>
+      <p>
         Developed and maintained Backend Services using <span className="text-white font-medium">Node.js and TypeScript</span>, applying Clean Architecture and microservices principles. Created <span className="text-white font-medium">backend APIs for a mobile game</span> ensuring seamless data sync. Designed secure RESTful APIs supporting web applications, and managed <span className="text-white font-medium">data validation for student, school, and admin portals</span>. Integrated third-party services like <span className="text-white font-medium">Razorpay and Google Auth</span>.
-      </>
+      </p>
     ),
   }
 ];
