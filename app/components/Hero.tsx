@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { FaArrowRight } from "react-icons/fa6";
+import { FaArrowRight, FaDownload } from "react-icons/fa6";
 import { motion } from "framer-motion";
 import { Spotlight } from "./ui/Spotlight";
 
@@ -132,12 +132,23 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut", delay: 0.3 }}
+            className="flex flex-wrap justify-center gap-3"
           >
-            <a href="#projects" onClick={handleViewProjectsClick} className="inline-block group">
-              <button className="relative inline-flex h-14 items-center justify-center rounded-full bg-white px-10 py-2 text-sm font-semibold text-black transition-transform hover:scale-105 focus:outline-none gap-3">
-                <span>View Projects</span>
-                <FaArrowRight className="transition-transform group-hover:translate-x-1" />
-              </button>
+            <a
+              href="#projects"
+              onClick={handleViewProjectsClick}
+              className="group inline-flex h-14 items-center justify-center gap-3 rounded-full bg-white px-10 text-sm font-semibold text-black transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              <span>View Projects</span>
+              <FaArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+            </a>
+            <a
+              href="/resume.pdf"
+              download="Arjun-V-Resume.pdf"
+              className="inline-flex h-14 items-center justify-center gap-3 rounded-full border border-white/25 bg-white/5 px-8 text-sm font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              <FaDownload aria-hidden="true" />
+              <span>Download Resume</span>
             </a>
           </motion.div>
         </div>
